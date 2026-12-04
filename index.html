@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Locubby remembers where your things are and tells you before they expire.">
+<title>Locubby</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#story"><i aria-hidden="true"></i>Locubby</a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a><a href="#find">Find</a><a href="#remind">Reminders</a><a href="#keep">What you can keep</a>
+  </nav>
+  <button id="theme" type="button">Dark mode</button>
+</div></header>
+
+<main>
+<div id="story">
+  <div id="stage" aria-hidden="true"><canvas id="gl"></canvas><div id="labels"></div></div>
+  <div class="steps">
+    <div class="step"><div class="wrap"><div class="panel"><div class="card-m">
+      <h1>Know where you put it.</h1>
+      <p>Locubby remembers where your things are and tells you before they expire, from your passport to the milk.</p>
+      <div class="row"><a class="btn solid" href="#how">Watch it work</a><a class="btn" href="#find">Try a search</a></div>
+      <p class="hint">Scroll, and move your pointer over the box.</p>
+    </div></div></div></div>
+
+    <div class="step" id="how"><div class="wrap"><div class="panel"><div class="card-m">
+      <h2>Add anything you own</h2>
+      <p>A document, a carton of milk, a laptop, a strip of medicine. Give it a name, a photo and any dates that matter. Everything else is optional.</p>
+    </div></div></div></div>
+
+    <div class="step"><div class="wrap"><div class="panel"><div class="card-m">
+      <h2>Put it in its exact place</h2>
+      <p>Rooms, shelves, drawers and boxes nest inside each other, so the answer is as precise as you want it.</p>
+      <ol class="path" id="path1" aria-label="Where the passport is">
+        <li>Home</li><li>Bedroom</li><li>Wardrobe</li><li>Middle shelf</li><li>Papers box</li><li class="hit">Passport</li>
+      </ol>
+    </div></div></div></div>
+
+    <div class="step"><div class="wrap"><div class="panel"><div class="card-m">
+      <h2>Move the box, not the list</h2>
+      <p>Carry the papers box to the store room and change it once. Everything inside moves with it.</p>
+      <ol class="path" id="path2" aria-label="Updated location">
+        <li>Home</li><li id="room">Bedroom</li><li id="unit">Wardrobe</li><li id="shelfn">Middle shelf</li><li>Papers box</li><li class="hit">Passport</li>
+      </ol>
+    </div></div></div></div>
+
+    <div class="step long"><div class="wrap"><div class="panel"><div class="card-m">
+      <h2>Hear about it in time</h2>
+      <p>Keep scrolling to run the days down to your passport's expiry on 20 January 2027.</p>
+      <div class="count" id="count" style="--state:var(--olive)">
+        <div class="days"><strong id="dn">90</strong><span id="dl">days left</span><span class="pill green" id="ds">Safe</span></div>
+        <div class="meter"><i id="meter"></i></div>
+        <ul class="pings" id="pings" aria-label="Reminders, in days before expiry">
+          <li data-d="30">30 days</li><li data-d="15">15 days</li><li data-d="5">5 days</li><li data-d="1">1 day</li><li data-d="0">Due</li>
+        </ul>
+        <div class="toast" id="toast">Nothing to do yet.</div>
+      </div>
+    </div></div></div></div>
+  </div>
+</div>
+
+<section class="block" id="find"><div class="wrap split">
+  <div>
+    <h2>Ask where it is</h2>
+    <p>Search by name, room, box or tag. The full path comes back with the item.</p>
+    <label for="q">Search the sample home</label>
+    <input id="q" type="search" placeholder="Try passport, kitchen or warranty" autocomplete="off">
+    <div class="row chips"><button type="button">Passport</button><button type="button">Kitchen</button><button type="button">Milk</button><button type="button">Warranty</button></div>
+    <p class="hint">These are example items.</p>
+  </div>
+  <div><ul id="results" aria-live="polite"></ul></div>
+</div></section>
+
+<section class="block band" id="remind"><div class="wrap split">
+  <div>
+    <h2>Choose when you're reminded</h2>
+    <p>Every date starts with a reminder 5 days before. Add as many more as you like.</p>
+    <div class="fields">
+      <div><label for="what">What is it?</label><input id="what" value="Passport"></div>
+      <div><label for="due">Expiry or renewal date</label><input id="due" type="date" value="2027-01-20"></div>
+    </div>
+    <fieldset><legend>Remind me (days before)</legend><div class="offsets" id="offs"></div></fieldset>
+    <p>This preview works out the dates. It does not send notifications.</p>
+  </div>
+  <div><ol id="plan" aria-live="polite"></ol></div>
+</div></section>
+
+<section class="block" id="keep">
+  <div class="wrap"><h2>A cubby for everything</h2><p style="margin-top:1rem">Start with these categories, or make your own with its own icon, colour and fields.</p></div>
+  <div class="shelves" id="shelves"><div class="shelf"></div><div class="shelf"></div></div>
+</section>
+
+<section class="block end"><div class="wrap">
+  <h2>Stop searching drawers.</h2>
+  <p>Start with the one thing you always lose.</p>
+  <div class="row"><a class="btn solid" href="#find">Find something</a><a class="btn" href="#remind">Plan a reminder</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Locubby, a place for every thing and a date for every deadline.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
