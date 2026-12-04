@@ -7,13 +7,13 @@
 <title>Locubby</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pricing.css">
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#story"><i aria-hidden="true"></i>Locubby</a>
   <nav aria-label="Sections">
-    <a href="pricing.html">Pricing</a>
-    <a href="#how">How it works</a><a href="#find">Find</a><a href="#remind">Reminders</a><a href="#keep">What you can keep</a>
+    <a href="#how">How it works</a><a href="#find">Find</a><a href="#remind">Reminders</a><a href="#keep">What you can keep</a><a href="#pricing">Pricing</a>
   </nav>
   <button id="theme" type="button">Dark mode</button>
 </div></header>
@@ -101,9 +101,42 @@
   <p>Start with the one thing you always lose.</p>
   <div class="row"><a class="btn solid" href="#find">Find something</a><a class="btn" href="#remind">Plan a reminder</a></div>
 </div></section>
+<section id="pricing" aria-label="Pricing">
+<div id="pstory">
+  <div id="pstage" aria-hidden="true"><canvas id="pgl"></canvas></div>
+  <div class="steps">
+    <div class="step tall" id="web"><div class="wrap"><div class="panel"><div class="price">
+      <h2>App pricing</h2>
+      <p>Plans for Android and iOS. Both are free for your first 3 months.</p>
+      <p class="hint">Scroll to see the plans.</p>
+    </div></div></div></div>
+
+    <div class="step tall" id="android"><div class="wrap"><div class="panel"><div class="price">
+      <h2>Android pricing</h2>
+      <p>Free for your first 3 months. Then choose a plan.</p>
+      <div class="plans">
+        <div><b>₹399</b><span>every 3 months</span></div>
+        <div class="best"><b>₹799</b><span>per year</span><small>Save ₹797 a year</small></div>
+      </div>
+      <p class="hint">The Android app is not released yet.</p>
+    </div></div></div></div>
+
+    <div class="step" id="ios"><div class="wrap"><div class="panel"><div class="price">
+      <h2>iOS pricing</h2>
+      <p>Free for your first 3 months. Then choose a plan.</p>
+      <div class="plans">
+        <div><b>₹499</b><span>every 3 months</span></div>
+        <div class="best"><b>₹899</b><span>per year</span><small>Save ₹1,097 a year</small></div>
+      </div>
+      <p class="hint">The iOS app is not released yet.</p>
+    </div></div></div></div>
+  </div>
+</div>
+</section>
 </main>
-<footer><div class="wrap">Locubby, a place for every thing and a date for every deadline.</div></footer>
+<footer><div class="wrap">Locubby, a place for every thing and a date for every deadline. Yearly savings compare one year with four 3-month payments.</div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="main.js"></script>
+<script src="pricing.js"></script>
 </body>
 </html>

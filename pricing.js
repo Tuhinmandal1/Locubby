@@ -5,23 +5,11 @@ const ease = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* theme (same saved setting as the home page) */
-const root = document.documentElement, tb = $('#theme');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-const label = () => tb.textContent = isDark() ? 'Light mode' : 'Dark mode';
-try { const s = localStorage.getItem('locubby-theme'); if (s) root.dataset.theme = s; } catch (e) {}
-label();
-tb.onclick = () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('locubby-theme', root.dataset.theme); } catch (e) {}
-  label();
-};
-
 /* scroll position -> 0 (laptop), 1 (Android), 2 (iOS) */
 const steps = ['#web', '#android', '#ios'].map($);
 let target = 0;
 function read() {
-  const y = -$('#story').getBoundingClientRect().top;
+  const y = -$('#pstory').getBoundingClientRect().top;
   let p = 0;
   for (let i = 0; i < 2; i++) {
     const a = steps[i].offsetTop - steps[0].offsetTop, b = steps[i + 1].offsetTop - steps[0].offsetTop;
@@ -36,7 +24,7 @@ read();
 if (!window.THREE) return;
 const T = THREE;
 let renderer;
-try { renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true }); } catch (e) { return; }
+try { renderer = new T.WebGLRenderer({ canvas: $('#pgl'), antialias: true, alpha: true }); } catch (e) { return; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputEncoding = T.sRGBEncoding;
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 100);
@@ -183,7 +171,7 @@ function draw(p) {
 }
 
 function size() {
-  const s = $('#stage'), W = s.clientWidth, H = s.clientHeight, narrow = W <= 820;
+  const s = $('#pstage'), W = s.clientWidth, H = s.clientHeight, narrow = W <= 820;
   renderer.setSize(W, H, false);
   cam.aspect = W / H;
   const k = 2 * Math.tan(15 * Math.PI / 180);
@@ -193,14 +181,16 @@ function size() {
   else cam.setViewOffset(W, H, -W * .21, -H * .02, W, H);
   cam.updateProjectionMatrix();
 }
-new ResizeObserver(size).observe($('#stage'));
+new ResizeObserver(size).observe($('#pstage'));
 size();
 
-let p = target, prev = performance.now();
+let p = target, prev = performance.now(), seen = false;
+new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('#pstory'));
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.25, (now - prev) / 1000);
   prev = now;
+  if (!seen) return;
   p = still ? target : lerp(p, target, 1 - Math.exp(-dt * 7));
   if (Math.abs(p - target) < .0005) p = target;
   draw(p);

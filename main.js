@@ -74,7 +74,7 @@ function slide(){
 addEventListener('scroll',slide,{passive:true}); addEventListener('resize',slide); slide();
 
 /* story timing */
-const steps=$$('.step'); let target=0, cd=0;
+const steps=$$('#story .step'); let target=0, cd=0;
 function read(){
   const vh=$('#stage').offsetHeight, y=-$('#story').getBoundingClientRect().top;
   let p=0;
