@@ -13,4 +13,5 @@
   nav a:not([href="#pricing"]){display:none}
   .price{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:1rem;gap:.6rem}
   .plans>div{padding:.7rem}
+  .plans b{font-size:clamp(1.65rem,5vw,2.2rem)}
 }
