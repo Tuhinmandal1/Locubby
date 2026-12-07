@@ -21,6 +21,21 @@ addEventListener('scroll', read, { passive: true });
 addEventListener('resize', read);
 read();
 
+const apkBtn = $('#apk-download');
+if (apkBtn) {
+  const title = apkBtn.querySelector('strong');
+  let resetTimer;
+  apkBtn.addEventListener('click', () => {
+    clearTimeout(resetTimer);
+    apkBtn.classList.add('is-downloading');
+    if (title) title.textContent = title.dataset.active || 'Downloading...';
+    resetTimer = setTimeout(() => {
+      apkBtn.classList.remove('is-downloading');
+      if (title) title.textContent = title.dataset.default || 'Get Locubby for Android';
+    }, 2400);
+  });
+}
+
 if (!window.THREE) return;
 const T = THREE;
 let renderer;
