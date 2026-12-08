@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="cubby">
+      <rect x="5" y="5" width="54" height="54" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cubby)">
+    <rect x="5" y="5" width="54" height="54" fill="#f8f9ef"/>
+    <rect x="5" y="29" width="54" height="30" fill="#f2ab1d"/>
+  </g>
+  <rect x="5" y="5" width="54" height="54" rx="14" fill="none" stroke="#38101b" stroke-width="10"/>
+</svg>
